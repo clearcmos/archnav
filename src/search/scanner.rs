@@ -117,11 +117,7 @@ pub fn should_exclude(path: &Path, is_dir: bool) -> bool {
     }
 
     // User-configured recursive exclude paths from config.json.
-    if is_user_excluded(&path_str) {
-        return true;
-    }
-
-    false
+    is_user_excluded(&path_str)
 }
 
 /// Modification time in Unix seconds, or 0 if the platform does not report one.
